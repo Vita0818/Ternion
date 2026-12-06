@@ -1,9 +1,13 @@
-# Splash for Apple silicon
+# Ternion
 
-Run **Qwen3.8-Flash-Next** locally from a native macOS app. This community
-build combines Splash's Metal runtime and SSD expert streaming with a smaller
-memory layout for expert-pruned GGUFs. Add Flash-Next Q2 and GSQ-RCO Coder to
-the same app and load each with its own weights.
+**Local model serving on Apple silicon.** Ternion builds on Splash and
+combines Metal inference, SSD-backed expert streaming and DFlash2 speculative
+decoding. Local clients connect through an OpenAI-compatible API.
+
+[Ternion Desk and the unified engine](https://github.com/Vita0818/Ternion/tree/unified-engine) are maintained on
+`unified-engine`. This default branch contains the Flash-Next community
+runtime and its original SwiftUI desktop build. Follow the guide below to
+build and run this branch.
 
 [Build the app](#build-the-app) · [Load a model](#load-a-model) ·
 [How the engine works](#how-the-engine-works) · [Verification](#verification) ·
@@ -36,8 +40,8 @@ official Splash 1.4.0 runtime archive. The packager checks the archive's
 SHA-256 and signs the resulting app ad hoc for local use.
 
 ```sh
-git clone https://github.com/Vita0818/Splash.git
-cd Splash
+git clone --branch main https://github.com/Vita0818/Ternion.git
+cd Ternion
 
 make -j4
 swift build --package-path app --scratch-path "$PWD/build/swift-native" \
@@ -55,7 +59,7 @@ open build/Splash.app
 The source build produces `build/Splash.app`. The packager requires an empty
 output path. Pass `--output` to stage a rebuild at a fresh path before replacing
 an existing app. See the [desktop build notes](desktop/README.md) and the
-[development guide](DEVELOPMENT.md) for packaging and native build options.
+[upstream runtime reference](DEVELOPMENT.md) for engine options and validation.
 
 If Xcode cannot find `metal` or `metallib` after the component is installed,
 pass the absolute paths to those tools with Make's `METAL` and `METALLIB`
@@ -191,6 +195,8 @@ their publishers. The original [upstream README](README-upstream.md) is
 included for reference.
 
 ## 中文快速上手
+
+当前页面介绍 `main` 的 Flash-Next 构建。[Ternion Desk 桌面端和统一引擎](https://github.com/Vita0818/Ternion/tree/unified-engine)在 `unified-engine`。
 
 在 M3 或更新的 Mac 上按[编译步骤](#build-the-app)打包 `Splash.app`。
 打开 App 后，通过 **Add Model from This Mac…** 加入 GGUF 的首个分片，

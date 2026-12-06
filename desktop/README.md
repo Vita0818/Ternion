@@ -1,4 +1,8 @@
-# Splash desktop for the 1.4 community runtime
+# Ternion desktop on main
+
+This guide covers the Flash-Next community desktop included on `main`.
+[Ternion Desk and the unified engine](https://github.com/Vita0818/Ternion/tree/unified-engine) are maintained on
+`unified-engine`.
 
 The desktop interface starts and unloads local models using the engine in
 this repository. Splash 1.4 did not have the later desktop interface: the
