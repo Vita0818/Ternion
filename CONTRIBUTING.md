@@ -1,8 +1,8 @@
-# Contributing
+# Contributing to Ternion
 
-Issues are welcome here: bugs, model requests, and questions about running
-Splash on your machine. Include the Splash version, the Mac and macOS version,
-and the model you were serving.
+Issues about model loading, engine behavior and Ternion Desk are welcome.
+Include the Ternion Desk version or runtime build, your Mac and macOS version,
+the exact model and quantization, and the relevant settings and logs.
 
 Pull requests are reviewed and merged in this repository. Open them against
 `main`; for a larger change, open an issue first so we can agree on the
@@ -12,7 +12,7 @@ tests, so it needs a Mac that Splash supports; the real-model checks a change
 may need are in [Validate](docs/validate.md).
 
 [The documentation](docs/README.md) covers building from source, configuration,
-the API, the models Splash loads, its internals and the test suite.
+the local API, model compatibility, engine internals and tests.
 
 ## Engineering rules
 

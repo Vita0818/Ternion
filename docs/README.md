@@ -1,25 +1,27 @@
-# Splash documentation
+# Ternion documentation
 
-These documents run from using Splash to working on it:
+- [Ternion README](../README.md) covers building the integrated engine and
+  Ternion Desk, and connecting an API client.
+- [Ternion Desk 使用指南](../desktop/试用说明.md) covers local model files,
+  the generated API key, model IDs and the desktop monitor.
+- [Ternion engine guide](ternion-inkling.md) covers Flash-Next and Inkling
+  tuning, a local serving command and runtime status fields.
 
-- [Server](server.md): building and running Splash, its server's options, where
-  models are kept, API model aliases, reasoning and thinking settings, agent
-  launchers, and upgrading.
-- [API](api.md): the endpoints, request fields and limits, sampling, streaming,
-  tool calls, structured output, images and PDFs, status and errors.
-- [Models](models.md): the model formats Splash loads, drafts, vision, chat
-  templates, local model files and Splash packages.
-- [Internals](internals.md): the code's boundaries, installation, weight
-  loading, kernels, sparse attention, Neural Engine prefill, host steps,
-  residency, admission and eviction, sliding windows, the disk tier, the native
-  protocol, and failures.
-- [Validate](validate.md): the checks, the release check and local benchmarks.
-- [Package](package.md): the release archive and bottle, the desktop app, its
-  updates and releases, and private test releases.
-- [Performance](performance.md): measurements and how they were made.
+## Shared runtime reference
 
-Building from source needs Apple Silicon with macOS 26.4+, Xcode 26 or newer,
-Python 3.12–3.14, and a Metal 4 compiler with `uint4b_format` tensor support.
-The macOS 26.2 SDK can compile the host code, but Xcode 26.2's default Metal
-component cannot compile the kernels; select a newer Metal toolchain when
-using that SDK. Packaged users need none of these development tools.
+The following documents describe the Splash runtime shared by Ternion. Their
+`splash` examples use the same runtime options as `./ternion`. Desktop
+service settings are described in the Ternion links above.
+
+| Reference | Coverage |
+| --- | --- |
+| [Server](server.md) | Startup, storage, configuration, memory and agent launchers |
+| [API](api.md) | Endpoints, streaming, tool calls, structured output, images, PDFs and errors |
+| [Models](models.md) | Supported formats, drafts, templates, projectors and local model files |
+| [Internals](internals.md) | Native execution, kernels, scheduling, caches and protocol |
+| [Validate](validate.md) | Engine checks, real-model tests and local benchmarks |
+| [Package](package.md) | Upstream runtime and app packaging tools |
+| [Performance](performance.md) | Upstream measurements and methodology |
+
+Source builds use Apple silicon with macOS 26.4 or later, full Xcode, Python
+3.12–3.14 and a Metal 4 toolchain with `uint4b_format` tensor support.
